@@ -39,7 +39,9 @@ Most databases make you choose:
 - **CRDT storage**: Automatic conflict resolution, multi-replica ready, history is inherent
 - **Fast by design**: CRDT semantics with optimized hot paths - no feature/performance tradeoff
 
-Built for real-world financial analysis with sentiment, options, and OHLC data where query failures mean bad decisions.
+Janus grew out of seven years of production Datalog over billions of facts in cybersecurity threat intelligence. It now runs stock option analysis, where a failed query means a bad decision, and language-model generation pipelines, where many model calls write into one shared world at once and any past prompt can be rebuilt exactly.
+
+**Related work.** Martin Kleppmann argued in 2018 that Datalog and CRDTs belong together ([Kleppmann, 2018](https://martin.kleppmann.com/2018/02/26/dagstuhl-data-consistency.html)). CRDTlog writes CRDT semantics as executable Datalog programs and runs them on the Soufflé engine ([Yanakieva, Bieniusa and Dumbrava, 2026](https://arxiv.org/abs/2605.31569)). In Janus, Datomic-style queries and recursive rules run over CRDT storage, in one Go library.
 
 ## Quickstart
 
